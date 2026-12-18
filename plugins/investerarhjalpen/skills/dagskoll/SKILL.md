@@ -22,8 +22,8 @@ Kör de här skripten från datamappen. Alla är gratis och använder ingen AI.
 - `python3 -I "$IH/verktyg/facit.py"`: sparar vad verktyget har sagt om bolagen (radarn, triage, fas, trafikljus) och räknar hur det har gått sedan dess. Kör den efter radarn. Den skriver bara ut något när det finns nya händelser; det behöver inte nämnas i notisen.
 - **Kalendern:** kör `python3 -I "$IH/verktyg/kalender.py" --imorgon`. Den visar händelser i dag och i morgon. Står det `[förhandsvisning saknas]` vid en rapport: skriv en **förhandsvisning** i bolagets `status.json` (se avsnitt 4c) och nämn den i notisen, till exempel `I morgon: Lime bokslut. Titta efter ARR-tillväxten (se Kalendern).` Det räknas som något nytt, så att sidan byggs och publiceras.
 - **Har verktyget uppdaterats?** Kör `python3 -I "$IH/verktyg/behover_ombyggnad.py"`. Svarar den `ja`: bygg sidan (`python3 -I "$IH/verktyg/bygg_sida.py"`) och publicera den till `sida_url` (utelämna `capabilities`), även om inget annat är nytt, så att nya funktioner och rättningar syns. Ingen notis behövs för det.
-- Har inget bolag `nya > 0` och inget har en händelse i dag: **avsluta här** utan notis (och utan publicering, om inte verktyget uppdaterades). Svara bara "Inget nytt i dag."
-- Har inget bolag `nya > 0` men något har en händelse i dag: skicka bara en påminnelse, till exempel `I dag: Unibap släpper kvartalsrapport. Dagskollen i morgon sammanfattar den.`, och avsluta.
+- Har inget bolag `nya > 0` och inget har en händelse i dag: uppdatera bara widgeten (avsnitt 7b, med tomma `rader` och `--utan-sms`) och **avsluta här** utan notis (och utan publicering av sidan, om inte verktyget uppdaterades). Svara bara "Inget nytt i dag."
+- Har inget bolag `nya > 0` men något har en händelse i dag: skicka bara en påminnelse, till exempel `I dag: Unibap släpper kvartalsrapport. Dagskollen i morgon sammanfattar den.`, uppdatera widgeten och skicka sms (avsnitt 7b, med tomma `rader` och påminnelsen i `att_gora`), och avsluta.
 
 Rapporter publiceras ofta kl. 07–08. Har en rapport väntats i dag men inte kommit än: nämn det i notisen.
 
@@ -90,6 +90,15 @@ Kör `python3 -I "$IH/verktyg/bygg_sida.py"` och publicera `site/index.html` med
 Skicka **en** PushNotification per körning, under 200 tecken och utan markdown. Exempel:
 `Unibap: ny order från Leonardo ca 30 mkr (stärker). Mildef: kvartalsrapport, förlust minskar (blandat). Mer på sidan.`
 Är det fler än tre händelser: skriv de viktigaste och "+N till".
+
+## 7b. Sms och widget (dagens läge)
+Skriv ett kort utkast i JSON till en tillfällig fil (inte i datamappen) och kör `python3 -I "$IH/verktyg/dagens.py" <utkastet>`:
+`{"typ": "dag", "rader": [{"bolag": "Lime", "text": "Ny order från en kommun", "paverkan": "starker"}], "att_gora": "Inget att göra"}`
+- `rader`: en per bolag med något nytt, högst 6 ord (36 tecken) i `text`, på klarspråk. `paverkan`: starker, forsvagar, blandat eller neutral. Det viktigaste först.
+- `att_gora`: en mening. "Inget att göra" när inget kräver användaren. Är den längre än 36 tecken: lägg också en kortversion i `att_gora_kort` (till widgeten), till exempel "Mildef rött, ta ställning". Annars vad användaren behöver ta ställning till, till exempel "Trafikljuset för Mildef blev rött. Ta ställning." Aldrig köp- eller säljråd.
+- Skriptet lägger till kalendern och trafikljusen, sparar `widget/data.json` och skickar sms om `sms` finns i `installningar.json`.
+- Finns `widget_url` i `installningar.json`: publicera **bara** `widget/data.json` till den adressen med Artifact-verktyget: `url` = `widget_url`, `file_path` = `<datamappen>/widget/data.json`, `root` = `<datamappen>/widget`. Skicka inga andra filer och utelämna `capabilities` och `contract`. Läs artifacten först om verktyget kräver det. Då visar widgeten på hemskärmen dagens läge inom en timme. Widgeten byggs en gång med skillen iphone-widget-builder; morgonkollen ändrar aldrig dess kod.
+- Skriv aldrig att användaren äger ett bolag.
 
 ## 8. Svar
 Kort lista per bolag: vad som är nytt (en rad var), trafikljuset och om något kräver användarens beslut. Ge inga köp- eller säljråd.

@@ -166,4 +166,5 @@ Kör `python3 -I "$IH/verktyg/kalender.py" --vecka`. Finns det händelser den ko
 ## Efteråt
 - Kör `python3 -I "$IH/verktyg/bygg_sida.py"` och publicera `site/index.html` till `sida_url` i `installningar.json`.
 - Skicka **en** PushNotification under 200 tecken, med veckoraden sist, till exempel: `Djupdykning klar: Unibap grönt, ny kundsignal från Leonardo. Mildef gult, svagare orderingång. Läs på sidan.`
+- **Sms och widget:** skriv ett utkast och kör `dagens.py` enligt skillen `dagskoll`, avsnitt 7b, men med `"typ": "sondag"`. En rad per djupdykat bolag med en **30-sekundersversion** i `text` (högst 8 ord): vad som hände och om tesen håller, till exempel `"Ny kundsignal från Leonardo, tesen håller"`. Lägg till en rad för radarn om ett nytt bolag fick höga poäng. `att_gora`: vad användaren bör ta ställning till, annars "Inget att göra". Publicera `widget/data.json` till `widget_url` om den finns.
 - Ge inga köp- eller säljråd.

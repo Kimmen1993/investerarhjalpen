@@ -1,5 +1,10 @@
 # Ändringar
 
+## 2026-12-18 (sms och widget)
+- **Dagens läge som sms:** efter morgonkollen och söndagens djupdykning kan ett kort sms skickas till din iPhone via Meddelanden på Macen. Det innehåller högst fem rader med ▲ stärker / ▼ försvagar, nästa rapport och en sista rad: "✓ Inget att göra" eller "👉 det du behöver ta ställning till". Det slås på med `"sms": {"till": "<ditt nummer>", "tjanst": "iMessage"}` i `installningar.json`. Inget sms skickas om det inte finns.
+- **30-sekundersversion efter djupdykningen:** söndagens sms har en rad per granskat bolag om vad som hände och om tesen håller.
+- **Widget på hemskärmen:** `verktyg/dagens.py` sparar `widget/data.json`, och morgonkollen publicerar den till en egen iPhone-widget (`widget_url` i `installningar.json`). Widgeten visar beskedet, nyheterna, trafikljusen och kalendern. Be Claude "gör en widget för Investerarhjälpen" om du vill ha en egen.
+
 ## 2026-11-17 (Kärnspåret)
 - **Ny ruta Kvalitet och pris** för bolag i spåret Kärna. Den visar ett **kvalitetsbetyg A–D** med sex delar (lönsamhet, stabilitet, kassaflöde, balans, tillväxt och ägarvänlighet) och om **priset är billigare eller dyrare än bolagets egen historik** (P/E, EV/EBIT och fritt kassaflöde mot mittvärdet av åren). Den visar också **kvalitetslinserna** (Buffett, Smith, Graham, Lynch, Piotroski och utdelning) som bockas av ur siffrorna, och **temahävstången** för en liten nisch som kan lyfta hela bolaget.
 - **Gratis årssiffror:** upp till tio år hämtas ur bolagens officiella årsredovisningar i ESEF-format (det öppna registret filings.xbrl.org). Kurserna räknas om för aktiesplittar. Bolag på First North läses ur årsredovisningen.
