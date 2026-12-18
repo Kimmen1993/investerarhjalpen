@@ -16,7 +16,9 @@ Kör från datamappen:
   python3 -I dagens.py --test               skickar ett testsms
 
 Inställningen i installningar.json:
-  "sms": {"till": "+4670...", "tjanst": "iMessage"}   ("SMS" för vanligt sms via iPhone)
+  "sms": {"till": "+4670...", "tjanst": "SMS"}
+"SMS" (vanligt grönt sms via iPhonen) ger notis. "iMessage" till sitt eget nummer kommer fram
+men plingar inte, eftersom iPhonen ser det som ett eget meddelande.
 Bara på Mac. Skriv aldrig att användaren äger ett bolag.
 """
 import json

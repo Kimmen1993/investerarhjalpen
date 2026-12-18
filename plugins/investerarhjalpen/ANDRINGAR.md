@@ -1,7 +1,7 @@
 # Ändringar
 
 ## 2026-12-18 (sms och widget)
-- **Dagens läge som sms:** efter morgonkollen och söndagens djupdykning kan ett kort sms skickas till din iPhone via Meddelanden på Macen. Det innehåller högst fem rader med ▲ stärker / ▼ försvagar, nästa rapport och en sista rad: "✓ Inget att göra" eller "👉 det du behöver ta ställning till". Det slås på med `"sms": {"till": "<ditt nummer>", "tjanst": "iMessage"}` i `installningar.json`. Inget sms skickas om det inte finns.
+- **Dagens läge som sms:** efter morgonkollen och söndagens djupdykning kan ett kort sms skickas till din iPhone via Meddelanden på Macen. Det innehåller högst fem rader med ▲ stärker / ▼ försvagar, nästa rapport och en sista rad: "✓ Inget att göra" eller "👉 det du behöver ta ställning till". Det slås på med `"sms": {"till": "<ditt nummer>", "tjanst": "SMS"}`. Välj vanligt sms: iMessage till sitt eget nummer kommer fram men ger ingen notis i `installningar.json`. Inget sms skickas om det inte finns.
 - **30-sekundersversion efter djupdykningen:** söndagens sms har en rad per granskat bolag om vad som hände och om tesen håller.
 - **Widget på hemskärmen:** `verktyg/dagens.py` sparar `widget/data.json`, och morgonkollen publicerar den till en egen iPhone-widget (`widget_url` i `installningar.json`). Widgeten visar beskedet, nyheterna, trafikljusen och kalendern. Be Claude "gör en widget för Investerarhjälpen" om du vill ha en egen.
 
